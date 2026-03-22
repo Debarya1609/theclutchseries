@@ -1,26 +1,82 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f4f2ef;
+  --foreground: #111111;
+  --paper: url("/Images/assets/crushed-paper-texture.png");
+  --vivid-red: #b20605;
+  --mission-red: #e7191f;
+  --accent-red: #ff3847;
+  --soft-black: #131313;
+  --font-body: var(--font-barabara), sans-serif;
+  --font-condensed: var(--font-barlow-condensed), sans-serif;
+  --font-script: var(--font-caveat), cursive;
+  --font-grunge: var(--font-lava-pro), sans-serif;
+  --font-south: var(--font-lost-in-south), cursive;
+  --font-mano: var(--font-wc-mano-negra), cursive;
+  --font-zuume: var(--font-zuume), sans-serif;
 }
 
-@theme inline {
+@theme {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-clutch-red: var(--vivid-red);
+  --color-clutch-mission: var(--mission-red);
+  --color-clutch-accent: var(--accent-red);
+  --font-body: var(--font-body);
+  --font-condensed: var(--font-condensed);
+  --font-script: var(--font-script);
+  --font-grunge: var(--font-grunge);
+  --font-south: var(--font-south);
+  --font-mano: var(--font-mano);
+  --font-zuume: var(--font-zuume);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Applies shared box sizing to keep layout calculations predictable. */
+* {
+  box-sizing: border-box;
 }
 
+/* Enables smooth anchor scrolling across the app. */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Defines app-wide body defaults and leaves page backgrounds to route styles. */
 body {
-  background: var(--background);
+  margin: 0;
+  min-width: 320px;
+  background-color: var(--background);
+  background-image: var(--paper);
+  background-repeat: repeat;
+  background-size: cover;
+  background-attachment: fixed;
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+/* Removes default link styling so components control their own look. */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Keeps all images responsive by default. */
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Custom Clip Paths */
+.clip-slanted {
+  clip-path: polygon(15% 0, 100% 0, 85% 100%, 0% 100%);
+}
+
+.clip-slanted-reverse {
+  clip-path: polygon(0 0, 85% 0, 100% 100%, 15% 100%);
+}
+
+.clip-ribbon {
+  clip-path: polygon(0 0, 100% 0, 100% 88%, 50% 100%, 0 88%);
 }

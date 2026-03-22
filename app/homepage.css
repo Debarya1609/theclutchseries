@@ -1,0 +1,855 @@
+/* Homepage-specific shell and shared section widths. */
+.home-page {
+  overflow-x: clip;
+  min-height: 100dvh;
+  position: relative;
+  isolation: isolate;
+  --page-max-width: min(100vw, 1280px);
+  --page-inline: clamp(0.75rem, 2vw, 1.5rem);
+  --section-inline: clamp(0.75rem, 2.5vw, 1.75rem);
+  --section-gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+.home-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.88)),
+    var(--paper) center top / cover no-repeat;
+  pointer-events: none;
+}
+
+.hero-section,
+.mission-section,
+.tournaments-section,
+.contact-section {
+  width: min(100%, var(--page-max-width));
+  margin: 0 auto;
+  padding-inline: var(--section-inline);
+}
+
+/* Hero section text grouping, image, and action buttons. */
+.hero-section {
+  position: relative;
+  padding-block: clamp(1.25rem, 3vw, 2rem) clamp(2rem, 4vw, 3rem);
+  text-align: center;
+}
+
+/* Progressive sections use placeholder skeletons first and skip heavy off-screen painting later. */
+.progressive-section {
+  position: relative;
+}
+
+.progressive-section.is-loaded {
+  content-visibility: auto;
+  contain-intrinsic-size: 720px;
+  contain: layout paint style;
+}
+
+.section-skeleton {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.5);
+  box-shadow: inset 0 0 0 1px rgba(178, 6, 5, 0.08);
+}
+
+.section-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+  animation: skeleton-shimmer 1.5s ease-in-out infinite;
+}
+
+.section-skeleton-mission {
+  min-height: clamp(460px, 58vw, 700px);
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.section-skeleton-tournaments {
+  min-height: clamp(360px, 42vw, 520px);
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.section-skeleton-contact {
+  min-height: clamp(240px, 26vw, 340px);
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.skeleton-heading,
+.skeleton-copy,
+.skeleton-art,
+.countdown-skeleton-card,
+.social-skeleton-dot,
+.mission-skeleton-shape {
+  background: rgba(178, 6, 5, 0.14);
+}
+
+.skeleton-heading {
+  width: min(320px, 72%);
+  height: clamp(46px, 6vw, 66px);
+  border-radius: 999px;
+}
+
+.skeleton-heading-center {
+  margin-inline: auto;
+}
+
+.mission-skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+  align-items: end;
+  margin-top: clamp(1.5rem, 3vw, 2rem);
+}
+
+.mission-skeleton-shape {
+  aspect-ratio: 0.76;
+  border-radius: 28px;
+  clip-path: polygon(0 0, 50% 16%, 100% 0, 100% 78%, 50% 100%, 0 78%);
+}
+
+.mission-skeleton-shape-mid {
+  transform: translateY(18%);
+}
+
+.skeleton-copy {
+  height: 18px;
+  margin-top: 0.9rem;
+  border-radius: 999px;
+}
+
+.skeleton-copy-wide {
+  width: 100%;
+}
+
+.skeleton-copy-medium {
+  width: min(74%, 620px);
+}
+
+.skeleton-copy-small {
+  width: min(52%, 420px);
+  margin-inline: auto;
+}
+
+.skeleton-art {
+  margin: clamp(1.5rem, 3vw, 2rem) auto 0;
+  border-radius: 36px;
+}
+
+.skeleton-art-controller {
+  width: min(100%, 560px);
+  aspect-ratio: 16 / 9;
+}
+
+.countdown-skeleton {
+  display: flex;
+  justify-content: center;
+  gap: clamp(0.5rem, 1.5vw, 1rem);
+  flex-wrap: wrap;
+  margin-top: clamp(1.5rem, 3vw, 2rem);
+}
+
+.countdown-skeleton-card {
+  width: clamp(88px, 11vw, 122px);
+  aspect-ratio: 1.5;
+  border-radius: 18px;
+}
+
+.social-skeleton-row {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.social-skeleton-dot {
+  width: 70px;
+  aspect-ratio: 1;
+  border-radius: 999px;
+}
+
+.hero-text-group {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  user-select: none;
+  pointer-events: none;
+}
+
+.hero-backdrop {
+  position: relative;
+  white-space: nowrap;
+}
+
+.hero-esports {
+  color: rgba(0, 0, 0, 0.38);
+  font-family: var(--font-zuume);
+  font-size: clamp(5.2rem, 20vw, 18.7rem);
+  font-weight: 800;
+  line-height: 0.82;
+  letter-spacing: 0.05em;
+}
+
+.hero-legends {
+  color: rgba(178, 6, 5, 0.38);
+  font-family: var(--font-mano);
+  font-size: clamp(4.4rem, 17vw, 15.75rem);
+  line-height: 0.8;
+  margin-top: -2.1rem;
+  transform: rotate(-6deg);
+}
+
+.hero-art {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 760px);
+  margin: clamp(0.75rem, 2vw, 1.25rem) auto 0;
+}
+
+.hero-art img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.hero-actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  gap: clamp(0.8rem, 2vw, 1rem);
+  margin-top: clamp(-0.2rem, -0.5vw, -0.35rem);
+  flex-wrap: wrap;
+}
+
+.action-button,
+.learn-more-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 0.9rem 1.8rem;
+  border-radius: 12px;
+  font-family: var(--font-condensed);
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+  transition: transform 160ms ease;
+}
+
+.action-button-light,
+.learn-more-button {
+  background: #fff;
+  color: var(--vivid-red);
+  border: 3px solid var(--vivid-red);
+}
+
+.action-button-solid {
+  background: linear-gradient(135deg, #b20605, #dc1509);
+  color: #fff;
+  border: 3px solid #fff;
+}
+
+/* Mission section layout, cards, and centered title. */
+.mission-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-block: var(--section-gap) clamp(1rem, 2vw, 1.5rem);
+  text-align: center;
+}
+
+.mission-visual {
+  position: relative;
+  width: min(100%, 1040px);
+  aspect-ratio: 1040 / 620;
+  min-height: clamp(360px, 52vw, 620px);
+}
+
+.mission-card {
+  position: absolute;
+  width: clamp(150px, 18vw, 205px);
+  aspect-ratio: 0.76;
+  opacity: 0.81;
+}
+
+.mission-shape {
+  position: absolute;
+  inset: 0;
+  background: var(--mission-red);
+  clip-path: polygon(0 0, 50% 16%, 100% 0, 100% 78%, 50% 100%, 0 78%);
+  backface-visibility: hidden;
+}
+
+.mission-agent {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 78%;
+  height: 88%;
+  transform: translateX(-50%);
+  object-fit: contain;
+  object-position: bottom center;
+}
+
+.mission-card-jett {
+  left: 4%;
+  top: 10%;
+}
+
+.mission-card-reyna {
+  left: 24%;
+  top: 24%;
+}
+
+.mission-card-omen {
+  left: 50%;
+  top: 34%;
+  transform: translateX(-50%);
+}
+
+.mission-card-sage {
+  right: 24%;
+  top: 24%;
+}
+
+.mission-card-phoenix {
+  right: 4%;
+  top: 10%;
+}
+
+.mission-title-wrap {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%) rotate(-3deg);
+  z-index: 2;
+}
+
+.mission-kicker {
+  display: block;
+  color: #fff;
+  font-family: var(--font-script);
+  font-size: clamp(3rem, 6.8vw, 7.7rem);
+  line-height: 0.8;
+}
+
+.mission-title {
+  margin: -0.5rem 0 0;
+  color: #fff;
+  font-family: var(--font-south);
+  font-size: clamp(4.8rem, 10vw, 10.7rem);
+  line-height: 0.8;
+  letter-spacing: 0.02em;
+}
+
+.mission-copy,
+.contact-copy {
+  max-width: 1000px;
+  font-family: var(--font-body);
+  font-size: clamp(1.05rem, 2.2vw, 2rem);
+  line-height: 1.2;
+  text-transform: uppercase;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.learn-more-button {
+  margin-top: 1.8rem;
+  min-height: 48px;
+  padding-inline: 1.5rem;
+  font-size: 1.05rem;
+  text-transform: none;
+}
+
+/* Tournament heading, artwork, and countdown block. */
+.tournaments-section {
+  padding-block: clamp(2rem, 5vw, 3.5rem) clamp(1.25rem, 2vw, 1.5rem);
+  text-align: center;
+}
+
+.section-heading {
+  margin: 0 0 1.2rem;
+  color: var(--accent-red);
+  font-family: var(--font-condensed);
+  font-size: clamp(3.1rem, 7vw, 4.375rem);
+  font-weight: 800;
+  font-style: italic;
+  line-height: 0.9;
+  text-transform: uppercase;
+  text-shadow: 10px -12px 0 rgba(255, 56, 71, 0.28);
+}
+
+.tournament-stage {
+  position: relative;
+  width: min(100%, 1000px);
+  min-height: clamp(250px, 42vw, 430px);
+  margin: 0 auto;
+}
+
+.tournament-coming-soon {
+  position: absolute;
+  inset: 4.6rem 0 auto;
+  color: rgba(0, 0, 0, 0.25);
+  font-family: var(--font-zuume);
+  font-size: clamp(4.8rem, 18vw, 15.375rem);
+  font-weight: 800;
+  line-height: 0.85;
+  letter-spacing: 0.03em;
+}
+
+.tournament-art {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 620px);
+  margin: 0 auto;
+}
+
+.tournament-art img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(0.55rem, 1.5vw, 0.9rem);
+  flex-wrap: wrap;
+  margin-top: clamp(0.5rem, 1.5vw, 1rem);
+}
+
+.countdown-group {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.countdown-card {
+  padding: 0.35rem;
+  border-radius: 16px;
+  background: #b20605;
+  transform: rotate(-5deg);
+}
+
+.countdown-frame {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem;
+  border-radius: 13px;
+  background: #fff;
+}
+
+.countdown-box {
+  display: grid;
+  place-items: center;
+  width: clamp(56px, 7vw, 92px);
+  aspect-ratio: 0.9;
+  border-radius: 10px;
+  background: #c60404;
+  color: #fff;
+  font-family: var(--font-condensed);
+  font-size: clamp(1.8rem, 3.2vw, 3rem);
+  font-weight: 700;
+}
+
+.countdown-separator {
+  color: #b20605;
+  font-family: var(--font-condensed);
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Contact section copy sizing and social icon buttons. */
+.contact-section {
+  padding-block: clamp(2rem, 4vw, 3rem) clamp(3rem, 6vw, 4.5rem);
+  text-align: center;
+}
+
+.contact-copy {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.contact-copy p {
+  margin: 0 auto 1rem;
+  text-wrap: balance;
+}
+
+.contact-copy-small {
+  max-width: 660px;
+  font-size: clamp(0.8rem, 1vw, 0.95rem);
+}
+
+.contact-copy-large {
+  max-width: 840px;
+  font-size: clamp(1rem, 1.35vw, 1.25rem);
+}
+
+.social-row {
+  display: flex;
+  justify-content: center;
+  gap: clamp(0.9rem, 2vw, 1.25rem);
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 999px;
+  background: #c60404;
+  transition: transform 160ms ease;
+}
+
+.social-icon {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+/* Footer columns, text, and linked icon rows. */
+.site-footer {
+  display: grid;
+  grid-template-columns: 1.1fr 0.7fr 0.9fr;
+  gap: clamp(1.25rem, 3vw, 2rem);
+  align-items: start;
+  margin-top: 1rem;
+  padding: clamp(1.6rem, 3vw, 2.25rem) var(--section-inline) 1rem;
+  background: var(--vivid-red);
+  color: #fff;
+  contain: layout paint;
+}
+
+.footer-brand,
+.footer-links,
+.footer-socials {
+  padding: 0 1rem;
+}
+
+.footer-brand,
+.footer-links {
+  border-right: 3px solid rgba(255, 255, 255, 0.75);
+}
+
+.footer-brand h3 {
+  margin: 0 0 0.8rem;
+  font-family: var(--font-condensed);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+}
+
+.footer-brand p,
+.footer-links a,
+.footer-social-link span,
+.footer-copy {
+  font-family: var(--font-condensed);
+  font-size: clamp(1rem, 1.8vw, 1.55rem);
+  font-weight: 600;
+}
+
+.footer-brand p {
+  max-width: 360px;
+  margin: 0;
+  line-height: 1.25;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.footer-links a,
+.footer-social-link {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.footer-socials {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.footer-social-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  transition: transform 160ms ease;
+}
+
+.footer-social-link img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+}
+
+.footer-copy {
+  grid-column: 1 / -1;
+  margin: 0;
+  text-align: center;
+}
+
+/* Shimmer animation keeps the placeholder state visually active during progressive loading. */
+@keyframes skeleton-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Shared interactive hover behavior for homepage links and controls. */
+.action-button:hover,
+.learn-more-button:hover,
+.social-link:hover,
+.footer-social-link:hover {
+  transform: translateY(-2px);
+}
+
+/* Tablet layout adjustments keep the composition readable. */
+@media (max-width: 1024px) {
+  .hero-legends {
+    margin-top: -1.3rem;
+  }
+
+  .mission-visual {
+    aspect-ratio: 1 / 0.9;
+    min-height: clamp(560px, 78vw, 720px);
+  }
+
+  .mission-card-jett {
+    left: 7%;
+  }
+
+  .mission-card-phoenix {
+    right: 7%;
+  }
+
+  .mission-card-reyna {
+    left: 16%;
+    top: 28%;
+  }
+
+  .mission-card-sage {
+    right: 16%;
+    top: 28%;
+  }
+
+  .mission-card-omen {
+    top: 46%;
+  }
+
+  .mission-title-wrap {
+    top: 54%;
+  }
+
+  .tournament-stage {
+    min-height: clamp(260px, 48vw, 360px);
+  }
+
+  .site-footer {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .footer-brand,
+  .footer-links {
+    border-right: 0;
+    border-bottom: 3px solid rgba(255, 255, 255, 0.75);
+    padding-bottom: 1.25rem;
+  }
+}
+
+/* Mobile layout stacks controls and repositions poster elements. */
+@media (max-width: 700px) {
+  .hero-section,
+  .mission-section,
+  .tournaments-section,
+  .contact-section {
+    width: 100%;
+  }
+
+  .hero-section {
+    padding-top: 1rem;
+  }
+
+  .section-skeleton {
+    border-radius: 20px;
+  }
+
+  .hero-esports {
+    font-size: clamp(3.6rem, 23vw, 6.5rem);
+  }
+
+  .hero-legends {
+    font-size: clamp(3rem, 19vw, 5.6rem);
+    margin-top: -0.9rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .action-button,
+  .learn-more-button {
+    width: min(240px, 92%);
+  }
+
+  .mission-visual {
+    aspect-ratio: auto;
+    min-height: clamp(760px, 220vw, 980px);
+  }
+
+  .mission-card {
+    width: 42%;
+  }
+
+  .mission-card-jett {
+    left: 1%;
+    top: 2%;
+  }
+
+  .mission-card-phoenix {
+    right: 1%;
+    top: 2%;
+  }
+
+  .mission-card-reyna {
+    left: 5%;
+    top: 25%;
+  }
+
+  .mission-card-sage {
+    right: 5%;
+    top: 25%;
+  }
+
+  .mission-card-omen {
+    top: 47%;
+    width: 48%;
+  }
+
+  .mission-title-wrap {
+    width: 100%;
+    top: 74%;
+  }
+
+  .mission-title {
+    font-size: clamp(4.2rem, 18vw, 7rem);
+  }
+
+  .mission-copy,
+  .contact-copy {
+    font-size: clamp(0.95rem, 4.8vw, 1.35rem);
+  }
+
+  .tournament-stage {
+    min-height: clamp(210px, 70vw, 280px);
+  }
+
+  .tournament-coming-soon {
+    inset: 3.8rem 0 auto;
+    font-size: clamp(3rem, 20vw, 6rem);
+  }
+
+  .countdown {
+    gap: 0.55rem;
+  }
+
+  .countdown-group {
+    gap: 0.3rem;
+  }
+
+  .countdown-box {
+    width: 52px;
+    border-radius: 8px;
+  }
+
+  .countdown-separator {
+    font-size: 2rem;
+  }
+
+  .social-link {
+    width: 66px;
+    height: 66px;
+  }
+
+  .contact-copy-small {
+    font-size: 0.8rem;
+  }
+
+  .contact-copy-large {
+    font-size: 1rem;
+  }
+
+  .mission-skeleton-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mission-skeleton-shape:last-child {
+    grid-column: 1 / -1;
+    width: 48%;
+    margin-inline: auto;
+  }
+}
+
+/* Ultra-wide screens keep the design centered while using more of the viewport gracefully. */
+@media (min-width: 1440px) {
+  .home-page {
+    --page-max-width: 1380px;
+  }
+
+  .hero-art {
+    width: min(100%, 820px);
+  }
+
+  .mission-visual {
+    width: min(100%, 1120px);
+  }
+
+  .tournament-stage {
+    width: min(100%, 1080px);
+  }
+}
+
+/* Touch devices get a lighter background strategy to reduce scroll jank. */
+@media (pointer: coarse) {
+  .home-page::before {
+    position: absolute;
+    inset: 0;
+    min-height: 100%;
+  }
+}
+
+/* Reduced-motion users skip shimmer and hover movement for smoother rendering. */
+@media (prefers-reduced-motion: reduce) {
+  .section-skeleton::after {
+    animation: none;
+  }
+
+  .action-button:hover,
+  .learn-more-button:hover,
+  .social-link:hover,
+  .footer-social-link:hover {
+    transform: none;
+  }
+}
